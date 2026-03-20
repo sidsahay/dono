@@ -1,0 +1,9 @@
+services:
+  dono:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Mount the sounds directory so you can swap alert sounds without rebuilding
+      - ./sounds:/app/sounds
